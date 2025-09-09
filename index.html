@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NKP - مدرن (PWA)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a"/>
+  <!-- Tailwind CDN (dev) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Icons -->
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- idb (IndexedDB wrapper) -->
+  <script src="https://cdn.jsdelivr.net/npm/idb@7/build/iife/index-min.js"></script>
+  <style>
+    /* minimal Fluent-like glass */
+    .glass { backdrop-filter: blur(6px); background: rgba(255,255,255,0.06); border-radius: 12px; box-shadow: 0 8px 30px rgba(2,6,23,0.6); }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "IranSans", sans-serif; background: linear-gradient(180deg,#071033 0%, #09122a 100%); }
+    .rtl { direction: rtl; }
+  </style>
+</head>
+<body class="rtl text-slate-100">
+  <div class="min-h-screen p-6">
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-4">
+        <img src="assets/icons/icon-192.png" alt="NKP" class="w-12 h-12 rounded-xl glass p-2" />
+        <div>
+          <h1 class="text-2xl font-semibold">NKP — سیستم مدرن</h1>
+          <p class="text-sm text-slate-300">نسخه PWA • آفلاین با IndexedDB • تاریخ شمسی</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="syncBtn" class="glass px-3 py-2 rounded-lg">همگام‌سازی (Cloud)</button>
+        <button id="installBtn" class="glass px-3 py-2 rounded-lg hidden">نصب</button>
+      </div>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Sidebar -->
+      <section class="md:col-span-1 glass p-4">
+        <h2 class="font-medium mb-3">منو</h2>
+        <nav class="flex flex-col gap-2">
+          <button class="navBtn p-2 rounded-md text-right" data-view="dashboard">داشبورد</button>
+          <button class="navBtn p-2 rounded-md text-right" data-view="products">محصولات</button>
+          <button class="navBtn p-2 rounded-md text-right" data-view="customers">مشتریان</button>
+          <button class="navBtn p-2 rounded-md text-right" data-view="invoices">فاکتورها</button>
+          <button class="navBtn p-2 rounded-md text-right" data-view="backup">پشتیبان‌گیری</button>
+        </nav>
+        <hr class="my-3" />
+        <div>
+          <label class="text-sm block mb-1">تم</label>
+          <select id="themeSelect" class="w-full p-2 rounded-md">
+            <option value="system">سیستم</option>
+            <option value="light">روشن</option>
+            <option value="dark" selected>تاریک</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="viewArea" class="md:col-span-2 glass p-4">
+        <!-- Dynamic content injected here -->
+      </section>
+    </main>
+
+    <footer class="mt-6 text-sm text-slate-400">نسخه دمو • تاریخ: <span id="jalaliDate"></span></footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script nomodule src="js/app-legacy.js"></script>
+</body>
+</html>

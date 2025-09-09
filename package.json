@@ -1,0 +1,10 @@
+{
+  "name": "nkp-win11-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "serve -s .",
+    "build": "echo 'static site ready'"
+  },
+  "dependencies": {}
+}
